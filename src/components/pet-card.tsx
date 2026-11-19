@@ -5,6 +5,7 @@ import type { PetData } from "../types/pets-context";
 import { formatFloat } from "../util/util";
 import PetContext from "../context/pets-context";
 import { fetchFeedPet } from "../API/fetch-feed-pet";
+import { fetchPlayWithPet } from "../API/fetch-playwith-pet";
 export default function Pet({ pet, accessToken, type }: { pet: PetData, accessToken: string, type: 'pet-store' | 'pet-card' }) {
     const { name, char, stats
     } = pet;
@@ -27,6 +28,8 @@ export default function Pet({ pet, accessToken, type }: { pet: PetData, accessTo
     const subtext = 'text-lg font-medium inline-flex items-center';
     const { runFetch: abandon, isPending: abandoning, hasError: failedAbandon } = useHandleFetch(() => fetchAbandonPet(pet.id, accessToken));
     const { runFetch: feed, isPending: isFeeding, hasError: failedFeeding } = useHandleFetch(() => fetchFeedPet(pet.id, accessToken));
+    const { runFetch: play, isPending: isPendingPlaying, hasError: failedPlay } = useHandleFetch(() => fetchPlayWithPet(pet.id, accessToken));
+
     return (
         <div className="bg-card-bg p-6 flex flex-col gap-6 min-w-50">
             {/* basic info section */}
@@ -90,7 +93,15 @@ export default function Pet({ pet, accessToken, type }: { pet: PetData, accessTo
                     >{isFeeding ? 'Processing' : failedFeeding ? 'Retry' : 'Feed'}
                     </button>
                     <button
-                        className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg">Interact
+                        onClick={
+                            async () => {
+                                const response = await play()
+                                if (!response)
+                                    return;
+                                replacePetInList(pet.id, response as PetData);
+                            }
+                        }
+                        className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg">{isPendingPlaying ? 'Interacting' : failedPlay ? 'Retry' : 'Play'}
                     </button>
                     <button
                         className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
@@ -104,10 +115,11 @@ export default function Pet({ pet, accessToken, type }: { pet: PetData, accessTo
                     </button>
                 </section>
             }
-            {type === 'pet-store' &&
+            {
+                type === 'pet-store' &&
                 <button className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg">Adopt</button>
             }
-        </div>
+        </div >
     );
 };
 

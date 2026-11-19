@@ -11,6 +11,6 @@ export const END_POINTS = {
     getCreatableSpecies: `${import.meta.env.VITE_API_URL}/petstore/species`,
     storePets: `${import.meta.env.VITE_API_URL}/petstore/`,
     abandonPet: `${import.meta.env.VITE_API_URL}/petstore/abandon`,
-    feedPet: `${import.meta.env.VITE_API_URL}/petstore/feed`
-
+    feedPet: `${import.meta.env.VITE_API_URL}/petstore/feed`,
+    play: `${import.meta.env.VITE_API_URL}/petstore/playwith`
 } as const;
