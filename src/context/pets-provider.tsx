@@ -26,7 +26,6 @@ export default function PetsProvider({ children }: { children: ReactNode }) {
 
     const { response, isPending, runFetch, hasError, reset } = useHandleFetch(callback);
     const errorResponse = response as ErrorResponse;
-
     useEffect(() => {
         runFetch();
     }, [runFetch]);
@@ -48,6 +47,7 @@ export default function PetsProvider({ children }: { children: ReactNode }) {
     const values = useMemo(() => {
         return ({ pets, setPetsList });
     }, [pets]);
+    console.log(errorResponse)
     return (
         <petsContext.Provider value={values}>
             {children}

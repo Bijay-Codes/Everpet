@@ -24,7 +24,7 @@ function useHandleFetch(
                 resToReturn = parsed.data;
             } else {
                 setHasError(true);
-                setResponse(parsed.err as ErrorResponse);
+                setResponse(parsed.res.err as ErrorResponse);
             };
         } catch {
             const ourGeneralErrResponse = {

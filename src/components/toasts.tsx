@@ -13,6 +13,7 @@ export default function Toast({ type, seconds = 4, errorResponse }: {
             setVisible(false);
         }, (seconds * 1000));
     }, [seconds]);
+
     const styles = {
         err: 'bg-danger-color text-danger-fg',
         info: 'bg-blue-400 text-white',
