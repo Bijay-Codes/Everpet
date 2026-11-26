@@ -12,7 +12,7 @@ export default function Store() {
     const accessToken = userInfo.userInfo?.accessToken;
     if (!accessToken)
         throw new Error('AccessToken not set in auth context');
-    const [storeList, setList] = useState<PetData[]>([]);
+    const [storeList, setStoreList] = useState<PetData[]>([]);
     const offset = storeList.length;
     const getStorePets = useCallback(() => fetchStorePets(accessToken, offset), [accessToken, offset]);
     const { response, isPending, hasError, runFetch, reset } = useHandleFetch(getStorePets);
@@ -27,7 +27,7 @@ export default function Store() {
         if (hasError)
             return;
 
-        setList(prev => [...response as PetData[], ...prev]);
+        setStoreList(prev => [...response as PetData[], ...prev]);
 
         reset();
     }, [response, isPending, hasError, reset]);
@@ -37,7 +37,7 @@ export default function Store() {
             <div className="flex flex-wrap gap-6">
                 {storeList.length > 0 && !isPending ?
                     (storeList.map(pet =>
-                        <Pet pet={pet} accessToken={accessToken} type='pet-store' />
+                        <Pet pet={pet} accessToken={accessToken} type='pet-store' setStoreList={setStoreList} />
                     ))
                     :
                     (<span>No pets exist</span>)

@@ -6,7 +6,8 @@ import { formatFloat } from "../util/util";
 import PetContext from "../context/pets-context";
 import { fetchFeedPet } from "../API/fetch-feed-pet";
 import { fetchPlayWithPet } from "../API/fetch-playwith-pet";
-export default function Pet({ pet, accessToken, type }: { pet: PetData, accessToken: string, type: 'pet-store' | 'pet-card' }) {
+import fetchAdoptPet from "../API/fetch-adopt-pet";
+export default function Pet({ pet, accessToken, type, setStoreList }: { pet: PetData, accessToken: string, type: 'pet-store' | 'pet-card', setStoreList: React.Dispatch<React.SetStateAction<PetData[]>> }) {
     const { name, char, stats
     } = pet;
     const { species, lifespan, diet } = char;
@@ -20,15 +21,22 @@ export default function Pet({ pet, accessToken, type }: { pet: PetData, accessTo
         petInfo.setPetsList(prev => prev.filter(pet => pet.id !== id));
     };
 
+    const addToPetList = useCallback((newPetToBeAdded: PetData) => {
+        petInfo.setPetsList(prev => [newPetToBeAdded, ...prev])
+        console.log('Added', newPetToBeAdded)
+    }, [petInfo])
+
     const replacePetInList = useCallback((id: string, newPetData: PetData) => {
         petInfo.setPetsList(prev => prev.map(pet => pet.id === id ? newPetData : pet))
     }, [petInfo])
+
 
     const header = 'text-3xl font-extrabold';
     const subtext = 'text-lg font-medium inline-flex items-center';
     const { runFetch: abandon, isPending: abandoning, hasError: failedAbandon } = useHandleFetch(() => fetchAbandonPet(pet.id, accessToken));
     const { runFetch: feed, isPending: isFeeding, hasError: failedFeeding } = useHandleFetch(() => fetchFeedPet(pet.id, accessToken));
     const { runFetch: play, isPending: isPendingPlaying, hasError: failedPlay } = useHandleFetch(() => fetchPlayWithPet(pet.id, accessToken));
+    const { runFetch: adopt, isPending: isAdopting, hasError: failedAdoption } = useHandleFetch(() => fetchAdoptPet(accessToken, pet.id));
 
     return (
         <div className="bg-card-bg p-6 flex flex-col gap-6 min-w-50">
@@ -117,7 +125,15 @@ export default function Pet({ pet, accessToken, type }: { pet: PetData, accessTo
             }
             {
                 type === 'pet-store' &&
-                <button className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg">Adopt</button>
+                <button
+                    onClick={async () => {
+                        const response = await adopt();
+                        if (!response)
+                            return;
+                        addToPetList(response as PetData);
+                        setStoreList(prev => prev.filter(storepet => storepet.id !== pet.id));
+                    }}
+                    className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg">{isAdopting ? 'Processing' : failedAdoption ? 'Retry' : 'Adopt'}</button>
             }
         </div >
     );
