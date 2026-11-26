@@ -8,7 +8,7 @@ import { fetchFeedPet } from "../API/fetch-feed-pet";
 import { fetchPlayWithPet } from "../API/fetch-playwith-pet";
 import fetchAdoptPet from "../API/fetch-adopt-pet";
 import fetchHealPet from "../API/fetch-heal-pets";
-export default function Pet({ pet, accessToken, type, setStoreList }: { pet: PetData, accessToken: string, type: 'pet-store' | 'pet-card', setStoreList: React.Dispatch<React.SetStateAction<PetData[]>> }) {
+export default function Pet({ pet, accessToken, type, setStoreList }: { pet: PetData, accessToken: string, type: 'pet-store' | 'pet-card', setStoreList?: React.Dispatch<React.SetStateAction<PetData[]>> }) {
     const { name, char, stats
     } = pet;
     const { species, lifespan, diet } = char;
@@ -24,7 +24,6 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
 
     const addToPetList = useCallback((newPetToBeAdded: PetData) => {
         petInfo.setPetsList(prev => [newPetToBeAdded, ...prev])
-        console.log('Added', newPetToBeAdded)
     }, [petInfo])
 
     const replacePetInList = useCallback((id: string, newPetData: PetData) => {
@@ -133,7 +132,8 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
                         if (!response)
                             return;
                         addToPetList(response as PetData);
-                        setStoreList(prev => prev.filter(storepet => storepet.id !== pet.id));
+                        if (setStoreList)
+                            setStoreList(prev => prev.filter(storepet => storepet.id !== pet.id));
                     }}
                     className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
                 >{isAdopting ? 'Processing' : failedAdoption ? 'Retry' : 'Adopt'}
