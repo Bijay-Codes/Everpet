@@ -7,6 +7,7 @@ import PetContext from "../context/pets-context";
 import { fetchFeedPet } from "../API/fetch-feed-pet";
 import { fetchPlayWithPet } from "../API/fetch-playwith-pet";
 import fetchAdoptPet from "../API/fetch-adopt-pet";
+import fetchHealPet from "../API/fetch-heal-pets";
 export default function Pet({ pet, accessToken, type, setStoreList }: { pet: PetData, accessToken: string, type: 'pet-store' | 'pet-card', setStoreList: React.Dispatch<React.SetStateAction<PetData[]>> }) {
     const { name, char, stats
     } = pet;
@@ -37,6 +38,7 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
     const { runFetch: feed, isPending: isFeeding, hasError: failedFeeding } = useHandleFetch(() => fetchFeedPet(pet.id, accessToken));
     const { runFetch: play, isPending: isPendingPlaying, hasError: failedPlay } = useHandleFetch(() => fetchPlayWithPet(pet.id, accessToken));
     const { runFetch: adopt, isPending: isAdopting, hasError: failedAdoption } = useHandleFetch(() => fetchAdoptPet(accessToken, pet.id));
+    const { runFetch: startHeal, isPending: isHealingStarting, hasError: failedHealingStart } = useHandleFetch(() => fetchHealPet(accessToken, pet.id));
 
     return (
         <div className="bg-card-bg p-6 flex flex-col gap-6 min-w-50">
@@ -133,7 +135,24 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
                         addToPetList(response as PetData);
                         setStoreList(prev => prev.filter(storepet => storepet.id !== pet.id));
                     }}
-                    className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg">{isAdopting ? 'Processing' : failedAdoption ? 'Retry' : 'Adopt'}</button>
+                    className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
+                >{isAdopting ? 'Processing' : failedAdoption ? 'Retry' : 'Adopt'}
+                </button>
+            }
+            {
+                type === 'pet-card' &&
+                pet.state.isSick &&
+                !pet.state.isHealing &&
+                <button
+                    className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
+                    onClick={async () => {
+                        const res = await startHeal();
+                        if (!res)
+                            return;
+                        replacePetInList(pet.id, res as PetData);
+                    }}
+                >{isHealingStarting ? 'Processing' : failedHealingStart ? 'Retry' : 'Start healing'}
+                </button>
             }
         </div >
     );
@@ -144,6 +163,9 @@ function StatusPane({ pet }: { pet: PetData }) {
     const { isSick, isDead, isHealing, isHungry } = pet.state;
     const { sicknessLiftAt } = pet.stats;
     const { sicknessStartedAt } = pet.char;
+
+    const sicknessStartHours = typeof (sicknessStartedAt) === 'string' ? new Date(sicknessStartedAt).getHours() : null;
+    const sicknessEndHours = typeof (sicknessStartedAt) === 'string' ? new Date(sicknessLiftAt).toLocaleDateString() : null;
     return (
         <>
             {/* status effects section */}
@@ -159,10 +181,11 @@ function StatusPane({ pet }: { pet: PetData }) {
                     )
                 }
                 {
-                    isSick && isHealing && (
-                        <div>
-                            <span>Sick since {sicknessStartedAt.getHours()} hours</span>
-                            <span>{name} is Expected to heal at {sicknessLiftAt.toLocaleString()}</span>
+                    isSick && isHealing &&
+                    (
+                        <div className="flex flex-col gap-2">
+                            <span>Sick since {sicknessStartHours} hours</span>
+                            <span>{name} is Expected to heal at {sicknessEndHours}</span>
                         </div>
                     )
                 }
@@ -171,7 +194,6 @@ function StatusPane({ pet }: { pet: PetData }) {
                         <span>{name} is hungry!</span>
                     )
                 }
-
             </section >
         </>
     );
