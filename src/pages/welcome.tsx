@@ -1,14 +1,18 @@
 import { useNavigate, type NavigateFunction } from "react-router-dom";
-import useAutoLogin, { type Status } from "../hooks/useAutologin";
+import useAutoLogin from "../hooks/useAutologin";
 
 
-function CTAButtons({ navTo, status }: { navTo: NavigateFunction, status: Status }) {
+function CTAButtons({ navTo }: { navTo: NavigateFunction }) {
+    const hoverAnim = 'hover:translate-y-0.5 transition-all dur-300';
     return (
         <section className="flex flex-col gap-4">
-            <span className="text-center">Our Auto login attempt [ {status} ], please login or register to continue</span>
             <div className="flex gap-4 m-auto">
-                <button className="bg-fuchsia-400 text-fuchsia-900 py-2 px-6 rounded" onClick={() => navTo('/login')}>Login</button>
-                <button className="bg-violet-400 text-violet-950 px-6 py-2 rounded" onClick={() => navTo('/register')}>
+                <button className={`bg-accent-bg text-accent-fg py-2 px-6 rounded hover:bg-accent-bg/90 active:scale-90 ${hoverAnim}`}
+                    onClick={() => navTo('/login')}>
+                    Login
+                </button>
+                <button className={`text-accent-bg border-2 outline-accent-bg px-6 py-2 rounded active:scale-90 ${hoverAnim}`}
+                    onClick={() => navTo('/register')}>
                     Register
                 </button>
             </div>
@@ -25,18 +29,21 @@ export function WelcomeScreen() {
     }
 
     return (
-        <section className="flex flex-col gap-6 justify-center items-center max-w-300 m-auto h-full mt-auto">
-            <h1 className="text-2xl font-extrabold">Welcome to Everpet</h1>
-            <h2 className="text-center">The backend is starting up please wait (You can expect this to take approx 20-50 seconds depending on your network connection)</h2>
-            <h3>Status : {status} </h3>
+        <section className="flex flex-col gap-6 justify-center items-center max-w-150 m-auto h-full mt-auto">
+            <h1 className="text-lg sm:text-5xl font-bold">Welcome to Everpet</h1>
+            <h2 className="text-sm sm:text-xl font-bold">Adopt a pet. Care for it. Say goodbye when its time comes.</h2>
+            <span className="text-center">{status === 'pending' ? "Waking up the server. If you have an account on this device, we will sign you in. New here? You can log in or register now."
+                : status === 'rejected' ? "Please Login or Register we Could'nt Log you in" : 'Your pets await you, Press "Start now"'}
+            </span>
+
             {isRequestSuccess() ? (
                 <button
                     onClick={() => navTo('/dashboard')}
-                    className="bg-cyan-400 text-cyan-950 px-6 py-2 rounded">
+                    className="bg-primary-bg text-primary-fg text-xl font-extrabold animate-pulse duration-300 hover:translate-y-0.5 transition-all px-12 py-4 rounded">
                     Start now
                 </button>
             ) : (
-                <CTAButtons navTo={navTo} status={status} />
+                <CTAButtons navTo={navTo} />
             )}
         </section>
     );

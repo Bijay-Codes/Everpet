@@ -23,7 +23,7 @@ export default function SpeciesCreationForm() {
     const { pets } = petContextData;
 
     return (
-        <section className="flex flex-col gap-6 bg-surface-bg text-surface-fg p-10">
+        <section className="flex flex-col gap-6 p-10">
             <div className="max-w-100 flex flex-col gap-6">
                 <SpeciesSlider setSelected={setSelected} accessToken={accessToken} />
                 <Popup popup={popup} accessToken={accessToken} selectedSpecies={selectedSpecies} />
@@ -100,22 +100,24 @@ function SpeciesSlider({ setSelected, accessToken }: { setSelected: React.Dispat
 
 function SpeciesInfo({ selectedSpecies }: { selectedSpecies: SpeciesObj }) {
     return (
-        <section className="p-6 rounded-lg outline outline-accent-bg">
-            <div className="flex gap-4">
-                <span className="capitalize font-extrabold">{selectedSpecies.name}</span>
+        <section className="p-6 rounded-lg bg-surface-muted-bg">
+            <div className="flex gap-2 items-center font-extrabold">
+                <span className="capitalize">{selectedSpecies.name}</span>
                 <span>||</span>
                 <span className="capitalize">{selectedSpecies.diet}</span>
             </div>
-            <div>
-                {selectedSpecies.lifespanDays / 30} month
-            </div>
-            <div>
-                <span>Bond decrease : </span>
-                <span>{selectedSpecies.bondDecayPerTick} / tick</span>
-            </div>
-            <div>
-                <span>Stress increase : </span>
-                <span>{selectedSpecies.stressIncreasePerTick} / tick</span>
+            <div className="flex flex-col gap-1">
+                <div>
+                    Expected to live : {selectedSpecies.lifespanDays / 30} months
+                </div>
+                <div>
+                    <span>Bond decrease : </span>
+                    <span>{selectedSpecies.bondDecayPerTick} / tick</span>
+                </div>
+                <div>
+                    <span>Stress increase : </span>
+                    <span>{selectedSpecies.stressIncreasePerTick} / tick</span>
+                </div>
             </div>
         </section>
     );
@@ -154,11 +156,11 @@ function Popup({ popup, accessToken, selectedSpecies }: { popup: React.RefObject
             onClose={() => setName('')}>
             <div
                 onClick={(e) => e.stopPropagation()}
-                className="w-100 rounded-lg p-10 m-auto bg-surface-muted-bg text-surface-muted-fg outline outline-accent-bg flex flex-col gap-2">
+                className="w-100 rounded-lg p-10 m-auto bg-surface-muted-bg text-surface-muted-fg flex flex-col gap-2 outline-accent-bg/40 outline">
                 <Input name="Pet-Name" type="text" label="Enter pet name" id="pet-name"
                     val={name} onChange={(e) => setName(e.target.value)} hasLimit={40}
                 />
-                <button className="outline-accent-bg outline hover:outline-none hover:bg-accent-bg hover:text-accent-fg py-2 px-4 rounded-full"
+                <button className="bg-primary-bg text-primary-fg font-bold py-2 px-4 rounded-full"
                     onClick={async () => {
                         await runFetch()
                         if (!hasError && !isPending)

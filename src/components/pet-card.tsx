@@ -98,7 +98,7 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
                                 return;
                             replacePetInList(pet.id, response as PetData);
                         }}
-                        className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
+                        className="py-2 px-4 bg-accent-bg text-accent-fg rounded"
                     >{isFeeding ? 'Processing' : failedFeeding ? 'Retry' : 'Feed'}
                     </button>
                     <button
@@ -110,10 +110,11 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
                                 replacePetInList(pet.id, response as PetData);
                             }
                         }
-                        className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg">{isPendingPlaying ? 'Interacting' : failedPlay ? 'Retry' : 'Play'}
+                        className="py-2 px-4  bg-accent-bg text-accent-fg  rounded">
+                        {isPendingPlaying ? 'Interacting' : failedPlay ? 'Retry' : 'Play'}
                     </button>
                     <button
-                        className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
+                        className="py-2 px-4 bg-accent-bg text-accent-fg rounded"
                         onClick={async () => {
                             const response = await abandon();
                             if (!response)
@@ -135,7 +136,7 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
                         if (setStoreList)
                             setStoreList(prev => prev.filter(storepet => storepet.id !== pet.id));
                     }}
-                    className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
+                    className="py-2 px-4 rounded bg-primary-bg text-primary-fg "
                 >{isAdopting ? 'Processing' : failedAdoption ? 'Retry' : 'Adopt'}
                 </button>
             }
@@ -144,7 +145,7 @@ export default function Pet({ pet, accessToken, type, setStoreList }: { pet: Pet
                 pet.state.isSick &&
                 !pet.state.isHealing &&
                 <button
-                    className="py-2 px-4 bg-white text-pink-800 rounded outline outline-accent-bg"
+                    className="py-2 px-4 bg-primary-bg text-primary-fg rounded"
                     onClick={async () => {
                         const res = await startHeal();
                         if (!res)

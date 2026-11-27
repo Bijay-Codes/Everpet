@@ -113,6 +113,7 @@ export default function Login() {
 
     const errorResponse = response as ErrorResponse;
 
+    const hoverAnim = 'hover:translate-y-0.5 transition-all dur-300';
     return (
         <section className="relative">
             <span>{!isPending && !response.isSuccess && < Toast type="err" seconds={3} errorResponse={errorResponse} />}</span>
@@ -146,18 +147,21 @@ export default function Login() {
                 <div className="flex flex-col gap-4 text-page-fg">
                     <div className="flex gap-6">
                         <button
-                            type="reset" onClick={() => dispatch({ type: 'Clear' })} className="bg-danger-color text-danger-fg py-2 px-6 rounded">
+                            type="reset" onClick={() => dispatch({ type: 'Clear' })} className={`bg-danger-color text-danger-fg py-2 px-6 text-xl rounded ${hoverAnim}`}>
                             Clear
                         </button>
                         <button disabled={isPending || checkForErrors(form.err)}
-                            className="bg-accent-bg text-accent-fg py-2 px-6 rounded disabled:bg-surface-muted-bg disabled:text-surface-fg">
+                            className={`bg-accent-bg text-accent-fg py-2 px-6 text-xl rounded disabled:bg-surface-muted-bg disabled:text-surface-fg ${hoverAnim}`}>
                             {isPending ? 'Processing' : 'Login'}
                         </button>
                     </div>
 
-                    <span>Dont have an account? <NavLink to='/register' className='hover:bg-primary-bg hover:text-primary-fg py-1 px-2 underline rounded'>Register now!</NavLink></span>
+                    <span className="flex flex-col text-xl">Dont have an account?
+                        <NavLink to='/register' className='hover:text-primary-bg py-1 px-2 underline rounded'>
+                            Register now!</NavLink>
+                    </span>
                 </div>
             </form>
-        </section>
+        </section >
     );
 };

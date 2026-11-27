@@ -18,7 +18,7 @@ export default function Input({
 }: InputProps) {
     return (
         <div className="flex flex-col gap-2 text-page-fg">
-            <label htmlFor={id}>{label}</label>
+            <label htmlFor={id} className="text-lg">{label}</label>
             <div className="relative">
                 <input
                     type={type}
@@ -28,10 +28,10 @@ export default function Input({
                     onChange={onChange}
                     onBlur={onBlur}
                     required
-                    placeholder={name}
+                    placeholder={name.toUpperCase()}
                     maxLength={hasLimit}
                     className="bg-surface-bg/80 text-surface-fg px-4 py-2 rounded w-full 
-                    outline outline-accent-bg focus:bg-surface-bg focus:text-surface-fg"
+                    outline outline-accent-bg/20 focus:bg-surface-bg focus:text-surface-fg"
                 />
                 {hasToggle && (
                     <button
