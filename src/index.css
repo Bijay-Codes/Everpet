@@ -22,6 +22,23 @@
     --color-danger-fg: oklch(1 0 0);
 }
 
+.welcome-text {
+    background: linear-gradient(to right, var(--color-accent-bg) 0%, var(--color-primary-bg) 80%);
+    background-size: 200%;
+    animation: FadeWelcomeText 4s infinite linear;
+}
+
+@keyframes FadeWelcomeText {
+
+    0%,
+    100% {
+        background-position: 0%;
+    }
+
+    50% {
+        background-position: 200%;
+    }
+}
 
 /* * {
     outline: 1px solid var(--color-success-color);
