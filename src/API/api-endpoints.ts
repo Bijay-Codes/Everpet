@@ -14,5 +14,6 @@ export const END_POINTS = {
     feedPet: `${import.meta.env.VITE_API_URL}/petstore/feed`,
     play: `${import.meta.env.VITE_API_URL}/petstore/playwith`,
     adoptPet: `${import.meta.env.VITE_API_URL}/petstore/adoptpet`,
-    healPet: `${import.meta.env.VITE_API_URL}/petstore/healpet`
+    healPet: `${import.meta.env.VITE_API_URL}/petstore/healpet`,
+    graveyard: `${import.meta.env.VITE_API_URL}/petstore/graveyard`
 } as const; 

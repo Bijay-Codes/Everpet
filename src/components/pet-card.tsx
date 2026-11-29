@@ -8,6 +8,7 @@ import { fetchFeedPet } from "../API/fetch-feed-pet";
 import { fetchPlayWithPet } from "../API/fetch-playwith-pet";
 import fetchAdoptPet from "../API/fetch-adopt-pet";
 import fetchHealPet from "../API/fetch-heal-pets";
+
 export default function Pet({ pet, accessToken, type, setStoreList }: { pet: PetData, accessToken: string, type: 'pet-store' | 'pet-card', setStoreList?: React.Dispatch<React.SetStateAction<PetData[]>> }) {
     const { name, char, stats
     } = pet;
